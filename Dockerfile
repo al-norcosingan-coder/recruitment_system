@@ -20,9 +20,8 @@ WORKDIR /var/www/html
 COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
-    && npm ci \
+    && npm install --no-audit --no-fund \
     && npm run build \
-    && php artisan storage:link || true \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
