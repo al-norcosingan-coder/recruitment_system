@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Honda HireAI — Capstone UI/UX Frontend Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        honda: {
+                            red: '#CC0000',
+                            redDark: '#A30000',
+                            redLight: '#FEF2F2',
+                            black: '#0C0D10',
+                            charcoal: '#16181E',
+                            borderDark: '#23262F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+        .honda-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 2px rgba(12, 13, 16, 0.04); }
+        .sidebar-link-active { background: linear-gradient(90deg, #CC0000 0%, #9E0000 100%); box-shadow: 0 4px 14px rgba(204, 0, 0, 0.35); }
+    </style>
+</head>
+<body class="antialiased min-h-screen bg-[#0C0D10]">
+    <div id="app"></div>
+
+    <!-- Confirmation / Preview Toast -->
+    <div id="toast"
+         class="fixed bottom-5 right-5 z-50 hidden bg-[#0C0D10] text-white text-xs font-medium px-4 py-3 rounded-lg shadow-xl border border-[#CC0000]/70 flex items-center gap-2.5 max-w-sm">
+        <span class="w-2 h-2 rounded-full bg-[#CC0000] shrink-0"></span>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
